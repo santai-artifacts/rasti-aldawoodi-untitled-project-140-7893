@@ -1,0 +1,11 @@
+{
+  "name": "chatbot",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "bun run server.ts"
+  },
+  "dependencies": {
+    "hono": "^4.6.0",
+    "@anthropic-ai/sdk": "^0.32.0"
+  }
+}
