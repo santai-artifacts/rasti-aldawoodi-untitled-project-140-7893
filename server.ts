@@ -1,9 +1,13 @@
 import { Hono } from "hono";
 import Anthropic from "@anthropic-ai/sdk";
 import Database from "bun:sqlite";
+import { mkdirSync } from "fs";
+import { dirname } from "path";
 
 // --- Database: persist conversations across restarts -----------------------
-const db = new Database(process.env.DATABASE_URL || "./data/app.db");
+const dbPath = process.env.DATABASE_URL || "./data/app.db";
+try { mkdirSync(dirname(dbPath), { recursive: true }); } catch {}
+const db = new Database(dbPath);
 db.exec(`
   CREATE TABLE IF NOT EXISTS conversations (
     id         TEXT PRIMARY KEY,
